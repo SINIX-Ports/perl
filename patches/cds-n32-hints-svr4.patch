@@ -1,0 +1,11 @@
+--- a/hints/svr4.sh
++++ b/hints/svr4.sh
+@@ -174,3 +174,8 @@
+ 
+ d_suidsafe='define'	# "./Configure -d" can't figure this out easilly
+ 
++ccflags="-Klp64 -B64s -I/usr/include -I/usr/ucbinclude -DLANGUAGE_C"
++ldflags="-Klp64 -B64s -L/home/claude/n32lib -L/usr/lib64s -L/usr/ccs/lib64s -L/usr/ccs/lib -L/usr/ucblib"
++lddlflags="-G -Klp64 -B64s -L/home/claude/n32lib -L/usr/lib64s -L/usr/ccs/lib64s -L/usr/ccs/lib -L/usr/ucblib"
++libpth="/home/claude/n32lib /usr/lib64s /usr/ccs/lib64s /usr/ccs/lib /usr/lib"
++libswanted="socket nsl dl m c"

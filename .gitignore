@@ -1,0 +1,4 @@
+*.pkg
+work/
+out/
+release/

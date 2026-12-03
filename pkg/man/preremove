@@ -1,0 +1,11 @@
+#!/bin/sh
+# preremove - SNIpl-MAN: MANPATH-Block aus /etc/profile entfernen
+# (cp erhaelt Rechte/Eigentuemer von /etc/profile).
+PROFILE=/etc/profile
+if grep '^# >>> SNIpl-MAN' $PROFILE > /dev/null 2>&1; then
+	sed '/^# >>> SNIpl-MAN/,/^# <<< SNIpl-MAN/d' $PROFILE > $PROFILE.plm.$$ &&
+	    cp $PROFILE.plm.$$ $PROFILE
+	rm -f $PROFILE.plm.$$
+	echo "$PROFILE: MANPATH-Eintrag fuer SNIpl-MAN entfernt."
+fi
+exit 0

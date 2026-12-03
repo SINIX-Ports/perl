@@ -1,0 +1,20 @@
+#!/bin/sh
+# postinstall - SNIpl-MAN: MANPATH fuer alle Benutzer in /etc/profile
+# (markierter Block; pkgrm SNIpl-MAN nimmt ihn wieder heraus).
+MP=$BASEDIR/perl-5.10.1-man/man
+PROFILE=/etc/profile
+SAVE=/var/sadm/pkg/$PKGINST/save
+if [ -f $PROFILE ]; then
+	if grep '^# >>> SNIpl-MAN' $PROFILE > /dev/null 2>&1; then
+		echo "$PROFILE: MANPATH-Eintrag fuer SNIpl-MAN schon vorhanden."
+	else
+		[ -d $SAVE ] || mkdir -p $SAVE
+		cp -p $PROFILE $SAVE/profile.`date +%Y%m%d%H%M%S`
+		echo '# >>> SNIpl-MAN (pkgadd) - wird von pkgrm SNIpl-MAN wieder entfernt' >> $PROFILE
+		echo "MANPATH=\${MANPATH:-/usr/share/man}:$MP" >> $PROFILE
+		echo 'export MANPATH' >> $PROFILE
+		echo '# <<< SNIpl-MAN' >> $PROFILE
+		echo "$PROFILE: $MP an MANPATH angehaengt (ab naechstem Login)."
+	fi
+fi
+exit 0
