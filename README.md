@@ -10,7 +10,8 @@ als eigenes Paket. Gebaut auf einer SNI RM200 unter Reliant UNIX-N 5.45.
 | SNIpl-n32 | perl-5.10.1-cds-n32.pkg | CDS++ cc, `-Klp64 -B64s` (Zeiger und `long` 64 Bit) | R4000 |
 | SNIpl-MAN | perl-5.10.1-man.pkg | nur Text (man1, man3) | all |
 
-Die `.pkg`-Dateien liegen nicht im Git, sondern sind als Release-Assets gedacht.
+Die `.pkg`-Dateien liegen nicht im Git. Download:
+[Release v5.10.1-1](https://github.com/SINIX-Ports/perl/releases/tag/v5.10.1-1).
 Prüfsummen: `pkg/SHA256SUMS`.
 
 ## Installation
